@@ -23,6 +23,9 @@ dependencies = [
   "dartfx-rdf @ git+https://github.com/DataArtifex/rdf-toolkit.git",
   "python-dateutil>=2.9.0"]
 
+[project.optional-dependencies]
+ddi = ["dartfx-ddi @ git+https://github.com/DataArtifex/ddi-toolkit.git"]
+
 [project.urls]
 Documentation = "https://github.com/DataArtifex/dcat-toolkit#readme"
 Issues = "https://github.com/DataArtifex/dcat-toolkit/issues"

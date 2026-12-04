@@ -85,6 +85,15 @@ from .dcat_us import (
 from .dcat_us import (
     Distribution as DcatUSDistribution,
 )
+from .ddicodebook import (
+    DdiCodebookDcatConverter,
+    codebook_to_dcat_graph,
+)
+from .profiles import (
+    DcatProfile,
+    get_profile_classes,
+    resolve_dcat_profile,
+)
 
 __all__ = [
     # DCAT core
@@ -132,4 +141,10 @@ __all__ = [
     "CatalogRecord",
     "HVDCategory",
     "HVDLicence",
+    # Profiles & DDI-Codebook converter
+    "DcatProfile",
+    "DdiCodebookDcatConverter",
+    "codebook_to_dcat_graph",
+    "get_profile_classes",
+    "resolve_dcat_profile",
 ]

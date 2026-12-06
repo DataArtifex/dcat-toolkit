@@ -23,9 +23,6 @@ dependencies = [
   "dartfx-rdf @ git+https://github.com/DataArtifex/rdf-toolkit.git",
   "python-dateutil>=2.9.0"]
 
-[project.optional-dependencies]
-ddi = ["dartfx-ddi @ git+https://github.com/DataArtifex/ddi-toolkit.git"]
-
 [project.urls]
 Documentation = "https://github.com/DataArtifex/dcat-toolkit#readme"
 Issues = "https://github.com/DataArtifex/dcat-toolkit/issues"
@@ -44,7 +41,6 @@ path = "src/dartfx/dcat/__about__.py"
 [dependency-groups]
 dev = [
   "coverage[toml]>=7.0.0",
-  "dartfx-ddi @ git+https://github.com/DataArtifex/ddi-toolkit.git",
   "pytest>=9",
   "pytest-benchmark>=5.0.0",
   "pyrefly>=1.0.0",

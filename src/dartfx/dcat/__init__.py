@@ -90,6 +90,7 @@ from .profiles import (
     get_profile_classes,
     resolve_dcat_profile,
 )
+from .validator import validate_dcat
 
 __all__ = [
     # DCAT core
@@ -141,4 +142,5 @@ __all__ = [
     "DcatProfile",
     "get_profile_classes",
     "resolve_dcat_profile",
+    "validate_dcat",
 ]

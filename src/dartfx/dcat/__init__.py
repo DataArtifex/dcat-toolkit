@@ -90,6 +90,10 @@ from .profiles import (
     get_profile_classes,
     resolve_dcat_profile,
 )
+from .serializer import (
+    DCAT_CLASS_ORDER,
+    serialize_dcat_graph,
+)
 from .validator import validate_dcat
 
 __all__ = [
@@ -142,5 +146,8 @@ __all__ = [
     "DcatProfile",
     "get_profile_classes",
     "resolve_dcat_profile",
+    # Serialization
+    "DCAT_CLASS_ORDER",
+    "serialize_dcat_graph",
     "validate_dcat",
 ]

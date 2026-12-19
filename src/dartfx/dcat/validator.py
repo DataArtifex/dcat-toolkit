@@ -43,10 +43,12 @@ def _coerce_graph(data: Graph | str | Path | Any) -> Graph:
     if isinstance(data, Graph):
         return data
     if hasattr(data, "to_rdf_graph") and callable(data.to_rdf_graph):
-        return data.to_rdf_graph()
+        coerced = data.to_rdf_graph()
+        if isinstance(coerced, Graph):
+            return coerced
     if hasattr(data, "to_rdf") and callable(data.to_rdf):
         g = Graph()
-        g.parse(data=data.to_rdf(format="turtle"), format="turtle")
+        g.parse(data=str(data.to_rdf(format="turtle")), format="turtle")
         return g
     g = Graph()
     if isinstance(data, Path):
@@ -222,6 +224,7 @@ def validate_dcat(
     include_shacl: bool = True,
     include_profile: bool = True,
     max_issues: int = 200,
+    min_severity: ValidationSeverity | str = ValidationSeverity.WARNING,
 ) -> ValidationReport:
     """Validate a DCAT RDF artifact against its profile SHACL shapes and QA rules."""
     t0 = time.perf_counter()
@@ -293,6 +296,7 @@ def validate_dcat(
         include_profile=include_profile,
         score=score,
         max_issues=max_issues,
+        min_severity=min_severity,
         duration_ms=elapsed_ms,
         metadata=metadata,
     )

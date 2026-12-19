@@ -11,13 +11,15 @@ References:
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Annotated, cast
+from typing import Annotated, Any, cast
 
 from dateutil.parser import parse  # type: ignore[import-untyped]
 from pydantic import Field
 from rdflib import Namespace, URIRef
 
 from dartfx.rdf.pydantic import RdfBaseModel, RdfProperty, dcterms, foaf, spdx
+
+from .serializer import serialize_dcat_graph
 
 # DCAT Namespace
 DCAT = Namespace("http://www.w3.org/ns/dcat#")
@@ -33,6 +35,18 @@ class DcatResource(RdfBaseModel):
         "foaf": cast(Namespace, foaf.FOAF),
         "spdx": spdx.SPDX,
     }
+
+    def to_rdf(
+        self,
+        format: str = "turtle",
+        *,
+        base_uri: str | None = None,
+        rdf_uri_generator: Any | None = None,
+        **kwargs: Any,
+    ) -> str:
+        """Serialize this DCAT model in natural resource order."""
+        graph = self.to_rdf_graph(base_uri=base_uri, rdf_uri_generator=rdf_uri_generator)
+        return serialize_dcat_graph(graph, format=format, **kwargs)
 
 
 class Resource(DcatResource):

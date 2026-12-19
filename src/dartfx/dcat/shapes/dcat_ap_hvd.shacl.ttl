@@ -47,8 +47,8 @@ dcat:DcatApHvdDistributionShape
         sh:message "DCAT-AP HVD 2.2 requires dcat:accessURL on dcat:Distribution." ;
     ] ;
     sh:property [
-        sh:path dct:license ;
+        sh:path [ sh:alternativePath ( dct:license dct:rights ) ] ;
         sh:minCount 1 ;
         sh:severity sh:Warning ;
-        sh:message "DCAT-AP HVD 2.2 requires dct:license on dcat:Distribution." ;
+        sh:message "DCAT-AP HVD 2.2 requires dct:license (or dct:rights) on dcat:Distribution." ;
     ] .
